@@ -45,6 +45,24 @@ function toggleTheme() {
   render();
 }
 
+// ---------- PWA Install & Service Worker ----------
+let deferredInstallPrompt = null;
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  render();
+});
+window.addEventListener('appinstalled', () => {
+  deferredInstallPrompt = null;
+  showToast('¡App instalada en tu dispositivo!', '📲');
+  render();
+});
+
 // ---------- App State ----------
 const familyDocRef = doc(db, 'families', 'ben_emma');
 let state = null;
@@ -875,6 +893,12 @@ function renderProfilePicker() {
           </p>
         </div>
         <div class="row">
+          ${deferredInstallPrompt ? `
+            <button data-action="install-pwa" class="btn btn-primary" title="Instalar como app en Android">
+              <span>📲</span>
+              <span class="t-xs">Instalar app</span>
+            </button>
+          ` : ''}
           <button data-action="toggle-voice" class="btn btn-outline" title="Voz en español">
             <span>${state.voiceEnabled ? '🗣️' : '🤫'}</span>
             <span class="t-xs">${state.voiceEnabled ? 'Voz' : 'Sin voz'}</span>
@@ -1821,6 +1845,15 @@ document.addEventListener('click', async (e) => {
     await logoutUser();
   } else if (action === 'reload-page') {
     window.location.reload();
+  } else if (action === 'install-pwa') {
+    if (deferredInstallPrompt) {
+      deferredInstallPrompt.prompt();
+      try {
+        await deferredInstallPrompt.userChoice;
+      } catch (_) {}
+      deferredInstallPrompt = null;
+      render();
+    }
   } else if (action === 'toggle-theme') {
     toggleTheme();
   } else if (action === 'go-home') {

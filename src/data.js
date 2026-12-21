@@ -63,7 +63,7 @@ export const MOMENTS = [
 
 export const AVATARS = {
   dino: {
-    label: 'Dino',
+    label: 'Dinosaurio',
     svg: `<svg viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="true">
       <circle cx="32" cy="32" r="30" fill="currentColor" opacity="0.14"/>
       <path d="M23 16 L27 10 L31 16 L35 11 L39 17 L43 14 L43 22 L22 22 Z" fill="#2A9D8F"/>
@@ -76,6 +76,40 @@ export const AVATARS = {
       <path d="M25.5 41 Q32 46 38.5 41" fill="none" stroke="#1B4332" stroke-width="2.2" stroke-linecap="round"/>
       <circle cx="20.5" cy="37.5" r="2.2" fill="#F4A261" opacity="0.55"/>
       <circle cx="43.5" cy="37.5" r="2.2" fill="#F4A261" opacity="0.55"/>
+    </svg>`
+  },
+  unicorn: {
+    label: 'Unicornio',
+    svg: `<svg viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="true">
+      <circle cx="32" cy="32" r="30" fill="currentColor" opacity="0.14"/>
+      <!-- Ears -->
+      <path d="M18 19 L25 25 L17 29 Z" fill="#FFFDF9" stroke="#E2D5E8" stroke-width="1.4"/>
+      <path d="M46 19 L39 25 L47 29 Z" fill="#FFFDF9" stroke="#E2D5E8" stroke-width="1.4"/>
+      <path d="M19.5 21.5 L23.5 25 L19 27 Z" fill="#F9A8D4"/>
+      <path d="M44.5 21.5 L40.5 25 L45 27 Z" fill="#F9A8D4"/>
+      <!-- Golden Horn -->
+      <polygon points="32,7 27.5,24 36.5,24" fill="#FBBF24" stroke="#D97706" stroke-width="1.2" stroke-linejoin="round"/>
+      <line x1="29.3" y1="18.5" x2="34.8" y2="17" stroke="#FEF3C7" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="30.4" y1="14" x2="33.8" y2="13" stroke="#FEF3C7" stroke-width="1.4" stroke-linecap="round"/>
+      <!-- Pastel Mane -->
+      <path d="M21 25 Q25 18 31 23 Q37 18 43 25 Q39 28 32 27 Q25 28 21 25 Z" fill="#F472B6"/>
+      <path d="M24 25 Q29 20 34 25 Q38 22 41 26 Q35 28 24 25 Z" fill="#A78BFA"/>
+      <!-- Face -->
+      <ellipse cx="32" cy="38" rx="17" ry="14" fill="#FFFDF9" stroke="#E2D5E8" stroke-width="1.4"/>
+      <!-- Muzzle -->
+      <ellipse cx="32" cy="44" rx="10" ry="6.2" fill="#FCE7F3"/>
+      <!-- Eyes -->
+      <circle cx="25" cy="35" r="2.6" fill="#1F2937"/>
+      <circle cx="39" cy="35" r="2.6" fill="#1F2937"/>
+      <circle cx="25.9" cy="34.1" r="0.9" fill="#FFFFFF"/>
+      <circle cx="39.9" cy="34.1" r="0.9" fill="#FFFFFF"/>
+      <!-- Cheeks -->
+      <circle cx="20.2" cy="39.5" r="2.3" fill="#F9A8D4" opacity="0.65"/>
+      <circle cx="43.8" cy="39.5" r="2.3" fill="#F9A8D4" opacity="0.65"/>
+      <!-- Nostrils & Smile -->
+      <circle cx="29" cy="43" r="1" fill="#EC4899" opacity="0.7"/>
+      <circle cx="35" cy="43" r="1" fill="#EC4899" opacity="0.7"/>
+      <path d="M28.5 46.2 Q32 48.8 35.5 46.2" fill="none" stroke="#9D174D" stroke-width="1.8" stroke-linecap="round"/>
     </svg>`
   },
   fox: {
@@ -177,8 +211,8 @@ export const AVATARS = {
   }
 };
 
-export const MISSION_ICONS = ['🚽', '👕', '🪥', '👟', '🎒', '🧸', '🧼', '🥄', '🍽️', '🧻', '🪑', '🛁', '🫧', '🧺', '📖', '😴', '💧', '🥗', '🧥', '🤝'];
-export const REWARD_ICONS = ['📖', '🎵', '🎨', '🫧', '🎬', '🥞', '🏞️', '🍦', '🎲', '🍿', '🚲', '🧩'];
+export const MISSION_ICONS = ['🚽', '👕', '🪥', '👟', '🎒', '🧸', '🧼', '🥄', '🍽️', '🧻', '🪑', '🛁', '🫧', '🧺', '📖', '😴', '💧', '🥗', '🧥', '🤝', '🦖', '🚀', '🦄'];
+export const REWARD_ICONS = ['📖', '🎵', '🎨', '🫧', '🎬', '🥞', '🏞️', '🍦', '🎲', '🍿', '🚲', '🧩', '🦖', '🚀', '🦄'];
 
 export const QUICK_BONUSES = [
   { label: 'Compartió o ayudó a su hermano/a', stars: 2, icon: '🤝' },

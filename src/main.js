@@ -1735,10 +1735,11 @@ function renderParentsView() {
                 <div>
                   <label class="label">Avatar</label>
                   <div class="avatar-grid">
-                    ${['dino', 'fox', 'cat', 'bunny', 'bear', 'astronaut'].map((av) => `
+                    ${['dino', 'astronaut', 'unicorn', 'cat', 'fox', 'bunny', 'bear'].map((av) => `
                       <button type="button" data-action="set-avatar" data-kid="${kidId}" data-avatar="${av}"
                         title="${AVATARS[av].label}" class="avatar-opt ${k.avatar === av ? 'active' : ''}" style="color:${color};">
-                        ${AVATARS[av].svg}
+                        <span class="avatar-opt-svg">${AVATARS[av].svg}</span>
+                        <span class="avatar-opt-label">${AVATARS[av].label}</span>
                       </button>
                     `).join('')}
                   </div>
